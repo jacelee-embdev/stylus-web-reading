@@ -8,7 +8,7 @@ This project provides separate Stylus CSS styles for Feishu documents, Gemini, a
 
 | Website | Style file | Stylus domain |
 | --- | --- | --- |
-| Feishu | [feishu-v1.0.css](01_Feishu/feishu-v1.0.css) | `feishu.cn` |
+| Feishu | [feishu-v1.1.css](01_Feishu/feishu-v1.1.css) | `feishu.cn` |
 | ChatGPT | [chatgpt-v1.2.css](02_ChatGPT/chatgpt-v1.2.css) | `chatgpt.com`, `chat.openai.com` |
 | Gemini | [gemini-v1.0.css](03_Gemini/gemini-v1.0.css) | `gemini.google.com` |
 
@@ -69,7 +69,7 @@ Each image shows the same scene side by side: the original display on the left a
 
 I was a second-year university student focused on embedded systems when I started this project. I enjoyed using Feishu and created the first style with AI assistance, even though frontend development was not my field. I later found the same approach useful for ChatGPT and Gemini, so I split the project into three independent styles.
 
-My time for maintenance is limited, and the project still has issues. For example, bold headings inside Feishu code blocks may overflow. Feedback and code contributions are welcome.
+My time for maintenance is limited. Feedback and code contributions are welcome.
 
 Thanks to the **Stylus extension** and its developers for providing the user style manager that makes these CSS styles easy to install and use.
 

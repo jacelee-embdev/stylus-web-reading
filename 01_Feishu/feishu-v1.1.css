@@ -1,0 +1,569 @@
+/* ==========================================
+   Stylus-CSS v1.1-feishu
+   Apple 风格排版与莫兰迪配色
+
+   适用域名：
+   - feishu.cn
+   ========================================== */
+
+/* 主题变量 */
+:root {
+  --fs-font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --fs-font-code: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+
+  --fs-text: #424245;
+  --fs-heading: #1d1d1f;
+  --fs-strong: #a45e50;
+  --fs-em: #706d91;
+  --fs-link: #336df4;
+  --fs-secondary: #6b6b73;
+  --fs-divider: #e5e5ea;
+  --fs-selection: rgba(0, 122, 255, 0.18);
+  --fs-body-size: 16px;
+  --fs-body-leading: 1.76;
+
+  --fs-code-bg: #f2f3f5;
+  --fs-code-border: #e8e9ed;
+  --fs-code-text: #495c71;
+
+  --fs-strong-code-bg: #faf0ee;
+  --fs-strong-code-border: #f2e4e1;
+
+  --fs-em-code-bg: #edf4ef;
+  --fs-em-code-border: #e1ebe5;
+  --fs-em-code-text: #4d715e;
+
+  --fs-quote-bg: #f5f5f7;
+  --fs-quote-border: #b9a59e;
+  --fs-quote-text: #575760;
+  --fs-table-border: #e3e7eb;
+  --fs-table-head-bg: #f7f8fa;
+}
+
+/* 独立代码块、公式和工具栏保留原生样式。避免先覆盖高亮再用 revert 重置。 */
+@scope (:root) to (
+  pre, .docx-code-block, .ql-syntax, .ace_editor, [class*="code-block"],
+  [data-element-type="codeBlock" i], [data-block-type="code" i], [data-block-type="14"],
+  .katex, .MathJax, math, .docx-equation-block, [data-element-type="equation"],
+  [role="toolbar"], [role="menu"], [role="listbox"], button
+) {
+  /* 正文。折叠标题内可能还有独立的段落、列表和待办，在最近的块确定文字样式。 */
+  article, .markdown-body,
+  .docx-text-block, .docx-bullet-block, .docx-ordered-block, .docx-table-block,
+  [data-element-type="paragraph"], [data-element-type="bulletList"], [data-element-type="orderedList"] {
+    font-family: var(--fs-font-main) !important;
+    color: var(--fs-text) !important;
+    -webkit-font-smoothing: antialiased !important;
+    text-rendering: optimizeLegibility !important;
+  }
+
+  article, .markdown-body, p, li, td, th, blockquote,
+  .docx-text-block, .docx-bullet-block, .docx-ordered-block, .docx-quote-block,
+  .docx-task-block, .docx-todo-block, .docx-checkbox-block,
+  [data-element-type="paragraph"], [data-element-type="bulletList"],
+  [data-element-type="orderedList"], [data-element-type="quote"],
+  [data-element-type="todo"], [data-element-type="task"],
+  [data-block-type="2"], [data-block-type="12"], [data-block-type="13"],
+  [data-block-type="15"], [data-block-type="17"], [data-block-type="35"] {
+    --fs-line-color: var(--fs-text);
+    --fs-size: var(--fs-body-size);
+    --fs-leading: var(--fs-body-leading);
+    --fs-heading-weight: initial;
+    letter-spacing: normal !important;
+  }
+
+  .ace-line, [data-element-type="text"]:not(span) {
+    font-family: var(--fs-font-main) !important;
+    color: var(--fs-line-color, var(--fs-text)) !important;
+  }
+
+  article, p, td, th {
+    line-height: var(--fs-body-leading) !important;
+  }
+
+  p, .docx-text-block {
+    margin-top: 0.6em !important;
+    margin-bottom: 0.6em !important;
+  }
+
+  /* 兼容仅在内部行上标有 heading 类名的文档，不重设外层标题字号。 */
+  [class*="heading" i] {
+    --fs-line-color: var(--fs-heading);
+    color: var(--fs-heading) !important;
+  }
+
+  /* 标题字号和间距随级别递减。用块级变量让折叠区内的正文恢复自己的排版。 */
+  :is(
+    h1, h2, h3, h4, h5, h6, [role="heading"],
+    .docx-heading1-block, .docx-heading2-block, .docx-heading3-block,
+    .docx-heading4-block, .docx-heading5-block, .docx-heading6-block,
+    .docx-heading7-block, .docx-heading8-block, .docx-heading9-block,
+    [data-element-type^="heading" i], [data-block-type^="heading" i],
+    [data-block-type="3"], [data-block-type="4"], [data-block-type="5"],
+    [data-block-type="6"], [data-block-type="7"], [data-block-type="8"],
+    [data-block-type="9"], [data-block-type="10"], [data-block-type="11"]
+  ) {
+    --fs-line-color: var(--fs-heading);
+    --fs-size: initial;
+    --fs-leading: 1.5;
+    --fs-heading-weight: 600;
+    color: var(--fs-heading) !important;
+    font-weight: var(--fs-heading-weight) !important;
+    letter-spacing: normal !important;
+
+    & .ace-line {
+      font-weight: var(--fs-heading-weight, 400) !important;
+    }
+  }
+
+  :is(h1, .docx-heading1-block, [data-element-type="heading1" i],
+      [data-block-type="heading1" i], [data-block-type="3"], [role="heading"][aria-level="1"]) {
+    --fs-size: 26px;
+    --fs-leading: 1.32;
+    --fs-heading-weight: 680;
+    margin-block: 1.22em 0.44em !important;
+    letter-spacing: -0.018em !important;
+  }
+
+  :is(h2, .docx-heading2-block, [data-element-type="heading2" i],
+      [data-block-type="heading2" i], [data-block-type="4"], [role="heading"][aria-level="2"]) {
+    --fs-size: 22px;
+    --fs-leading: 1.38;
+    --fs-heading-weight: 660;
+    margin-block: 1.14em 0.4em !important;
+    letter-spacing: -0.012em !important;
+  }
+
+  :is(h3, .docx-heading3-block, [data-element-type="heading3" i],
+      [data-block-type="heading3" i], [data-block-type="5"], [role="heading"][aria-level="3"]) {
+    --fs-size: 20px;
+    --fs-leading: 1.42;
+    --fs-heading-weight: 640;
+    margin-block: 1.04em 0.36em !important;
+    letter-spacing: -0.008em !important;
+  }
+
+  :is(h4, .docx-heading4-block, [data-element-type="heading4" i],
+      [data-block-type="heading4" i], [data-block-type="6"], [role="heading"][aria-level="4"]) {
+    --fs-size: 18px;
+    --fs-leading: 1.46;
+    --fs-heading-weight: 630;
+    margin-block: 0.94em 0.32em !important;
+  }
+
+  :is(h5, .docx-heading5-block, [data-element-type="heading5" i],
+      [data-block-type="heading5" i], [data-block-type="7"], [role="heading"][aria-level="5"]) {
+    --fs-size: 17px;
+    --fs-leading: 1.5;
+    --fs-heading-weight: 620;
+    margin-block: 0.88em 0.3em !important;
+  }
+
+  :is(h6, .docx-heading6-block, [data-element-type="heading6" i],
+      [data-block-type="heading6" i], [data-block-type="8"], [role="heading"][aria-level="6"]) {
+    --fs-size: 16.5px;
+    --fs-leading: 1.52;
+    --fs-heading-weight: 610;
+    margin-block: 0.82em 0.28em !important;
+  }
+
+  :is(.docx-heading7-block, [data-element-type="heading7" i],
+      [data-block-type="heading7" i], [data-block-type="9"], [role="heading"][aria-level="7"]) {
+    --fs-size: 16px;
+    --fs-leading: 1.54;
+    --fs-heading-weight: 600;
+    margin-block: 0.76em 0.26em !important;
+  }
+
+  :is(.docx-heading8-block, [data-element-type="heading8" i],
+      [data-block-type="heading8" i], [data-block-type="10"], [role="heading"][aria-level="8"]) {
+    --fs-size: 15.5px;
+    --fs-leading: 1.56;
+    --fs-heading-weight: 580;
+    margin-block: 0.7em 0.24em !important;
+  }
+
+  :is(.docx-heading9-block, [data-element-type="heading9" i],
+      [data-block-type="heading9" i], [data-block-type="11"], [role="heading"][aria-level="9"]) {
+    --fs-size: 15px;
+    --fs-leading: 1.58;
+    --fs-heading-weight: 560;
+    margin-block: 0.66em 0.22em !important;
+  }
+
+  /* 上下标和行内代码保留自己的字号。 */
+  :is(
+    .docx-text-block, .docx-bullet-block, .docx-ordered-block, .docx-quote-block, .markdown-body,
+    [data-element-type="paragraph"], [data-element-type="bulletList"], [data-element-type="orderedList"],
+    h1, h2, h3, h4, h5, h6, [role="heading"],
+    .docx-heading1-block, .docx-heading2-block, .docx-heading3-block,
+    .docx-heading4-block, .docx-heading5-block, .docx-heading6-block,
+    .docx-heading7-block, .docx-heading8-block, .docx-heading9-block,
+    [data-element-type^="heading" i], [data-block-type^="heading" i],
+    [data-block-type="3"], [data-block-type="4"], [data-block-type="5"],
+    [data-block-type="6"], [data-block-type="7"], [data-block-type="8"],
+    [data-block-type="9"], [data-block-type="10"], [data-block-type="11"]
+  ) {
+    font-family: var(--fs-font-main) !important;
+    font-size: var(--fs-size, inherit) !important;
+    line-height: var(--fs-leading) !important;
+
+    & :where(.ace-line, span):not(:where(sup *, sub *, code *, [style*="vertical-align" i])) {
+      font-family: var(--fs-font-main) !important;
+      font-size: var(--fs-size, inherit) !important;
+      line-height: var(--fs-leading) !important;
+    }
+  }
+
+  /* 文档内的行内样式 */
+  @scope (
+    article, .markdown-body, .ace-line, p, li, td, th, blockquote,
+    [class*="docx-"][class*="-block"], [data-element-type], [data-block-type],
+    h1, h2, h3, h4, h5, h6, [role="heading"], [class*="heading" i],
+    [class*="title" i], [contenteditable="true"][placeholder*="标题"],
+    [contenteditable="true"][data-placeholder*="标题"], [contenteditable="true"][aria-label*="标题"]
+  ) {
+    :is(em, i, [style*="font-style:italic" i], [style*="font-style: italic" i]) {
+      font-style: italic !important;
+      &:not(:where([style^="color:" i], [style*=";color:" i], [style*="; color:" i])) {
+        color: var(--fs-italic-color, var(--fs-em)) !important;
+      }
+    }
+
+    :is(span, strong, b, em, i):is([style^="color:" i], [style*=";color:" i], [style*="; color:" i]),
+    a, [data-element-type="link"] {
+      --fs-italic-color: currentColor;
+    }
+
+    /* 悬停只加下划线，局部加粗的链接仍保留强调色。 */
+    :is(a, [data-element-type="link"]) {
+      color: var(--fs-link) !important;
+      text-decoration-color: color-mix(in srgb, currentColor 40%, transparent) !important;
+      text-underline-offset: 0.18em !important;
+      text-decoration-thickness: 1px !important;
+      overflow-wrap: anywhere !important;
+
+      &:is(:hover, :focus-visible) {
+        text-decoration-line: underline !important;
+        text-decoration-color: color-mix(in srgb, currentColor 72%, transparent) !important;
+      }
+    }
+
+    /* 所有显式加粗的文字都标色，包括文档标题、H1–H9、链接和混合格式。
+       只读取行内标记，标题、表头等容器自带的字重不算手动加粗。 */
+    :is(
+      strong, b,
+      :is(span, a, em, i, u, s, del, mark, sub, sup, code):is(
+        [style*="font-weight:bold" i], [style*="font-weight: bold" i],
+        [style*="font-weight:700" i], [style*="font-weight: 700" i],
+        [style*="font-weight:800" i], [style*="font-weight: 800" i],
+        [style*="font-weight:900" i], [style*="font-weight: 900" i]
+      ):not(:where(.ace-line, [role="heading"], [data-element-type^="heading" i]))
+    ) {
+      font-weight: 700 !important;
+
+      &, & :is(span, a, em, i, u, s, del, mark, sub, sup) {
+        color: var(--fs-strong) !important;
+      }
+    }
+
+    /* 行内代码只给最外层加边框，识别自身、外包和内嵌的强调标记。 */
+    :is(
+      code, [class*="inline-code" i], [class*="inlineCode" i], [class*="codeSpan" i],
+      [data-element-type="inlineCode" i], [data-type="inlineCode" i],
+      span[style*="monospace" i], span[style*="JetBrains Mono" i],
+      span[style*="Fira Code" i], span[style*="Consolas" i]
+    ):not(:where(
+      code, [class*="inline-code" i], [class*="inlineCode" i], [class*="codeSpan" i],
+      [data-element-type="inlineCode" i], [data-type="inlineCode" i],
+      span[style*="monospace" i], span[style*="JetBrains Mono" i],
+      span[style*="Fira Code" i], span[style*="Consolas" i]
+    ) *) {
+      background-color: var(--fs-code-bg) !important;
+      border: 1px solid var(--fs-code-border) !important;
+      padding: 0.1em 0.34em !important;
+      border-radius: 0.38em !important;
+      margin: 0 0.08em !important;
+      overflow-wrap: anywhere !important;
+      font-family: var(--fs-font-code) !important;
+      font-size: 0.9em !important;
+      color: var(--fs-code-text) !important;
+      font-weight: 500 !important;
+      font-style: normal !important;
+      white-space: break-spaces !important;
+
+      &:is(em, i, [style*="font-style:italic" i], [style*="font-style: italic" i]),
+      :is(em, i, [style*="font-style:italic" i], [style*="font-style: italic" i]) &,
+      &:has(em, i, [style*="font-style:italic" i], [style*="font-style: italic" i]) {
+        background-color: var(--fs-em-code-bg) !important;
+        border-color: var(--fs-em-code-border) !important;
+        color: var(--fs-em-code-text) !important;
+        font-weight: 550 !important;
+      }
+
+      &:is(strong, b, [style*="font-weight:bold" i], [style*="font-weight: bold" i],
+        [style*="font-weight:700" i], [style*="font-weight: 700" i],
+        [style*="font-weight:800" i], [style*="font-weight: 800" i],
+        [style*="font-weight:900" i], [style*="font-weight: 900" i]),
+      :is(strong, b, span[style*="font-weight:bold" i], span[style*="font-weight: bold" i],
+        span[style*="font-weight:700" i], span[style*="font-weight: 700" i],
+        span[style*="font-weight:800" i], span[style*="font-weight: 800" i],
+        span[style*="font-weight:900" i], span[style*="font-weight: 900" i]) &,
+      &:has(strong, b, [style*="font-weight:bold" i], [style*="font-weight: bold" i],
+        [style*="font-weight:700" i], [style*="font-weight: 700" i],
+        [style*="font-weight:800" i], [style*="font-weight: 800" i],
+        [style*="font-weight:900" i], [style*="font-weight: 900" i]) {
+        background-color: var(--fs-strong-code-bg) !important;
+        border-color: var(--fs-strong-code-border) !important;
+        color: var(--fs-strong) !important;
+        font-weight: 650 !important;
+      }
+
+      & :is(span, strong, b, em, i, code) {
+        font: inherit !important;
+        color: inherit !important;
+      }
+    }
+  }
+
+  /* 飞书原生块沿用自己的层级和标记位置，HTML 列表单独设置缩进。 */
+  ul, ol, [data-element-type="bulletList"], [data-element-type="orderedList"] {
+    line-height: var(--fs-body-leading) !important;
+    list-style-position: outside !important;
+    padding-inline-start: 1.55em !important;
+    margin-block: 0.45em 0.72em !important;
+  }
+
+  ol, [data-element-type="orderedList"] {
+    padding-inline-start: 1.85em !important;
+  }
+
+  li :is(ul, ol) {
+    margin-block: 0.25em 0 !important;
+  }
+
+  li, .docx-bullet-block, .docx-ordered-block {
+    margin-bottom: 0.3em !important;
+  }
+
+  li {
+    padding-inline-start: 0.16em !important;
+  }
+
+  ul > li::marker {
+    color: var(--fs-secondary) !important;
+    font-size: 0.82em !important;
+  }
+
+  ol > li::marker,
+  .docx-ordered-block :is(.ordered-list-number, .ordered-list-marker) {
+    color: var(--fs-secondary) !important;
+    font-weight: 550 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  /* 分割线的留白只在外层添加一次，保留编辑时的操作区域。 */
+  :is(.docx-divider-block, [data-block-type="divider"]) {
+    margin-block: 1.35em !important;
+
+    & :is(hr, .divider-line, .divider-block-line) {
+      margin: 0 !important;
+      border-color: var(--fs-divider) !important;
+      background-color: var(--fs-divider) !important;
+    }
+  }
+
+  :is(article, .markdown-body, .docx-page-block) hr {
+    margin-block: 1.35em !important;
+    border: 0 !important;
+    border-top: 1px solid var(--fs-divider) !important;
+  }
+
+  /* 旧版引用块沿用 v1.0 的块布局。 */
+  :where(
+    blockquote, .docx-quote-block, [data-element-type="quote"],
+    [data-block-type="15"], [data-block-type="34"]
+  ) {
+    display: block !important;
+  }
+
+  /* 飞书用内层伪元素的背景绘制 2px 灰线，只保留外层的引用边框。 */
+  .docx-quote_container-block .quote-container-block::before {
+    background: none !important;
+  }
+
+  /* 只在引用块外层绘制竖线，避免把每个 quote-container-render-unit 都画成卡片。 */
+  :is(
+    blockquote, .docx-quote-block, .docx-quote_container-block, .docx-quote-container-block,
+    [data-element-type="quote"], [data-block-type="quote_container"],
+    [data-block-type="15"], [data-block-type="34"]
+  ) {
+    --fs-line-color: var(--fs-quote-text);
+    box-sizing: border-box !important;
+    background: var(--fs-quote-bg) !important;
+    border: 0 !important;
+    border-left: 3px solid var(--fs-quote-border) !important;
+    border-radius: 4px 12px 12px 4px !important;
+    color: var(--fs-quote-text) !important;
+    padding: 0.76em 1.08em !important;
+    margin: 0.92em 0 !important;
+
+    & > :first-child { margin-top: 0 !important; }
+    & > :last-child { margin-bottom: 0 !important; }
+
+    & :is(
+      .docx-quote-block, [data-block-type="15"], [data-element-type="quote"],
+      .quote-container-block, .quote-container-block-children, .quote-container-render-unit,
+      [class*="quote-inner" i], [class*="quote-content" i]
+    ) {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    & :is(p, .docx-text-block, [data-element-type="paragraph"]) {
+      --fs-line-color: var(--fs-quote-text);
+      color: var(--fs-quote-text) !important;
+    }
+
+    & .render-unit-wrapper.quote-container-render-unit + .render-unit-wrapper.quote-container-render-unit {
+      margin-top: 0.32em !important;
+    }
+  }
+
+  /* 表格 */
+  table,
+  .markdown-body table,
+  .docx-table-block table,
+  [data-element-type="table"] table,
+  [class*="table"] table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid var(--fs-table-border) !important;
+    border-radius: 8px !important;
+  }
+
+  th,
+  td,
+  .markdown-body th,
+  .markdown-body td,
+  .docx-table-block th,
+  .docx-table-block td,
+  [data-element-type="table"] th,
+  [data-element-type="table"] td,
+  [class*="table"] th,
+  [class*="table"] td {
+    border-color: var(--fs-table-border) !important;
+    line-height: 1.7 !important;
+    padding: 0.62em 0.78em !important;
+  }
+
+  .docx-table-block th,
+  .docx-table-block td,
+  [data-element-type="table"] th,
+  [data-element-type="table"] td {
+    line-height: 1.45 !important;
+    padding-top: 0.38em !important;
+    padding-bottom: 0.38em !important;
+  }
+
+  .docx-table-block :is(p, .docx-text-block, [data-element-type="paragraph"]),
+  [data-element-type="table"] :is(p, .docx-text-block, [data-element-type="paragraph"]) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    --fs-leading: 1.45;
+    line-height: inherit !important;
+  }
+
+  th,
+  .markdown-body th,
+  .docx-table-block th,
+  [data-element-type="table"] th,
+  [class*="table"] th {
+    &:not([style*="background" i]) {
+      background-color: var(--fs-table-head-bg) !important;
+    }
+    color: var(--fs-heading) !important;
+    font-weight: 650 !important;
+  }
+
+  :is(
+    article, .markdown-body, .ace-line, .docx-text-block, .docx-bullet-block, .docx-ordered-block,
+    .docx-task-block, .docx-todo-block, .docx-table-block, .docx-quote-block, .docx-quote_container-block,
+    .docx-title-block, [data-block-type^="heading" i], [class*="docx-heading"]
+  ) {
+    &::selection, & ::selection {
+      background-color: var(--fs-selection) !important;
+    }
+  }
+
+  /* 文档标题 */
+  :is(
+    .docx-page-block > .page-block-header :is(.text-editor, .ace-line),
+    .docx-title-block, [data-element-type="documentTitle"], [data-element-type="docTitle"],
+    [data-element-type="title"], [data-element-type="pageTitle"],
+    [contenteditable="true"][placeholder*="标题"],
+    [contenteditable="true"][aria-label*="标题"],
+    [contenteditable="true"][data-placeholder*="标题"],
+    :is(
+      [data-element-type="docName"],
+      [data-element-type="fileName"],
+      [class*="doc-title" i],
+      [class*="document-title" i],
+      [class*="docs-title" i],
+      [class*="wiki-title" i],
+      [class*="cover-title" i],
+      [class*="docx-title" i],
+      [class*="page-title" i],
+      [class*="title-input" i],
+      [class*="title-editor" i],
+      [class*="title-content" i],
+      [class*="title-container" i]
+    ):has([contenteditable="true"])
+  ) {
+    --fs-size: clamp(30px, 3vw, 34px);
+    --fs-leading: 1.26;
+    --fs-line-color: var(--fs-heading);
+    letter-spacing: -0.02em !important;
+    color: var(--fs-heading) !important;
+
+    &, & :where([contenteditable="true"], .ace-line, span, b, strong) {
+      font-family: var(--fs-font-main) !important;
+      font-size: var(--fs-size) !important;
+      line-height: var(--fs-leading) !important;
+      font-weight: 700 !important;
+    }
+  }
+
+  /* 任务与待办只调整文字，复选框的位置、可点击区域与只读权限交给飞书。 */
+  :is(
+    .docx-task-block, .docx-todo-block, .docx-checkbox-block,
+    [data-element-type="task" i], [data-element-type="todo" i], [data-element-type="checkbox" i],
+    [data-block-type="17"], [data-block-type="35"], [data-block-type="todo" i], [data-block-type="task" i]
+  ) {
+    --fs-size: var(--fs-body-size);
+    --fs-leading: 1.65;
+    --fs-heading-weight: initial;
+    --fs-line-color: var(--fs-text);
+    font-family: var(--fs-font-main) !important;
+    font-size: var(--fs-size) !important;
+    line-height: var(--fs-leading) !important;
+    letter-spacing: normal !important;
+    color: var(--fs-line-color) !important;
+
+    & .ace-line {
+      line-height: var(--fs-leading) !important;
+    }
+
+    /* 只检查本项，子任务的完成状态不影响父项。 */
+    &:is(
+      [aria-checked="true"], [data-checked="true"], [data-completed="true"], [data-status="completed"],
+      .is-checked, .is-completed, .todo-done,
+      :has(> input[type="checkbox"]:checked, > [role="checkbox"][aria-checked="true"])
+    ) {
+      --fs-line-color: var(--fs-secondary);
+    }
+  }
+}

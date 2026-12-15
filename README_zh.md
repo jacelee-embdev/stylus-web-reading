@@ -8,7 +8,7 @@
 
 | 网站 | 样式文件 | Stylus 生效域名 |
 | --- | --- | --- |
-| 飞书 | [feishu-v1.0.css](01_Feishu/feishu-v1.0.css) | `feishu.cn` |
+| 飞书 | [feishu-v1.1.css](01_Feishu/feishu-v1.1.css) | `feishu.cn` |
 | ChatGPT | [chatgpt-v1.2.css](02_ChatGPT/chatgpt-v1.2.css) | `chatgpt.com`、`chat.openai.com` |
 | Gemini | [gemini-v1.0.css](03_Gemini/gemini-v1.0.css) | `gemini.google.com` |
 
@@ -69,7 +69,7 @@
 
 最初开发这个项目时，我还是一名大二学生，主攻嵌入式，并非前端方向。因为喜欢飞书，也经常使用它，我借助 AI 写下了最初的样式。后来发现同样的思路也适用于 ChatGPT 和 Gemini，便将项目拆分为三个独立版本。
 
-我能投入的维护时间有限，项目目前还有一些问题，例如飞书代码块中加粗标题可能溢出。欢迎反馈问题、贡献代码，一起完善这个项目。
+我能投入的维护时间有限。欢迎反馈问题、贡献代码，一起完善这个项目。
 
 感谢 **Stylus 插件**及其开发者提供用户样式管理工具，让这些 CSS 样式得以方便地安装和使用。
 
